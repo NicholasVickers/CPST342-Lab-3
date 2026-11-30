@@ -103,7 +103,16 @@ app.post('/delete_item', async (req, res, next) => {
     try {
       // 1. Read and validate the values from req.body (see validateItem and parseId in app.js)
       const itemID = parseId(req.body.itemID);
+      if (!itemID) {
+      return await renderIndex(res, { status: 400, errors: ['Invalid item selected.'] });
+    }
+
+    const { errors, item } = validateItem(req.body);
+    if (errors.length) {
+      return await renderIndex(res, { status: 400, errors });
+    }
       // 2. await dbOperations.updateItem(...)
+
       // 3. res.redirect('/')   <- Post/Redirect/Get: refreshing the page won't resubmit the form
     } catch (err) {
       next(err); // passes the error to the error-handling middleware
