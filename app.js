@@ -99,7 +99,16 @@ app.post('/delete_item', async (req, res, next) => {
 });
 
 // TODO (Lab 3 - Step 4): add your update route(s) here.
-
+  app.post('/update_item', async (req, res, next) => {
+    try {
+      // 1. Read and validate the values from req.body (see validateItem and parseId in app.js)
+      const itemID = parseId(req.body.itemID);
+      // 2. await dbOperations.updateItem(...)
+      // 3. res.redirect('/')   <- Post/Redirect/Get: refreshing the page won't resubmit the form
+    } catch (err) {
+      next(err); // passes the error to the error-handling middleware
+    }
+  })
 
 
 /* ---------------------- Error handling ---------------------- */
