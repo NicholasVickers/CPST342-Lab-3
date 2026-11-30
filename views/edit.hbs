@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Item</title>
+</head>
+<body>
+    <h1>Edit Grocery Item</h1>
+
+    <form action="/update_item" method="POST">
+        <input type="hidden" name="itemID" value="{{item.itemID}}">
+
+        <label>Grocery item</label>
+        <input type="text" name="item_name" value="{{item.item_name}}" required>
+
+        <label>Quantity</label>
+        <input type="number" name="item_count" value="{{item.item_count}}" min="1" required>
+
+        <button type="submit">Save</button>
+    </form>
+</body>
+</html>

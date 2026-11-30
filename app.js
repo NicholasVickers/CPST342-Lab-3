@@ -98,6 +98,25 @@ app.post('/delete_item', async (req, res, next) => {
   }
 });
 
+// Lab 3 - Step 5
+app.get('/edit_item', async (req, res, next) => {
+  try {
+    const itemID = parseId(req.query.itemID);
+    if (!itemID) {
+      return await renderIndex(res, { status: 400, errors: ['Invalid item selected.'] });
+    }
+
+    const item = await dbOperations.getItemById(itemID);
+    if (!item) {
+      return await renderIndex(res, { status: 404, errors: ['Item not found.'] });
+    }
+
+    res.render('edit', { item });
+  } catch (err) {
+    next(err);
+  }
+});
+
 //Lab 3 - Step 4 Updated route(s).
 app.post('/update_item', async (req, res, next) => {
   try {
