@@ -112,7 +112,10 @@ app.post('/delete_item', async (req, res, next) => {
       return await renderIndex(res, { status: 400, errors });
     }
       // 2. await dbOperations.updateItem(...)
-
+      const result = await dbOperations.updateItem(itemID, item.item_name, item.item_count);
+      if (result.changes === 0) {
+      return await renderIndex(res, { status: 404, errors: ['That item no longer exists.'] });
+    }
       // 3. res.redirect('/')   <- Post/Redirect/Get: refreshing the page won't resubmit the form
     } catch (err) {
       next(err); // passes the error to the error-handling middleware
